@@ -24,9 +24,23 @@ import {
   TrendingUp,
   Menu,
   X,
+  Database,
+  Cloud,
+  Library,
+  Terminal,
+  GitBranch,
+  Monitor,
+  Cpu,
+  LineChart,
+  Settings,
+  Network,
+  Brain,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+
+import "./about.css";
+import { Mail, Phone } from "lucide-react";
 
 export default function Portfolio() {
   const [currentSlide, setCurrentSlide] = useState(1) // Start with center card (profile)
@@ -39,7 +53,54 @@ export default function Portfolio() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const slides = [
+  // Import about.css
+  useEffect(() => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/app/about.css';
+    document.head.appendChild(link);
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, []);
+
+  interface Position {
+    title: string;
+    company: string;
+    location: string;
+    duration: string;
+    achievements: string[];
+  }
+
+  interface SlideContent {
+    degree?: string;
+    field?: string;
+    university?: string;
+    duration?: string;
+    gpa?: string;
+    coursework?: string[];
+    capstone?: string;
+    greeting?: string;
+    name?: string;
+    title?: string;
+    location?: string;
+    email?: string;
+    phone?: string;
+    image?: string;
+    about?: string;
+    researchInterests?: string;
+    positions?: Position[];
+  }
+
+  interface Slide {
+    id: string;
+    type: 'education' | 'profile' | 'experience';
+    title: string;
+    icon?: React.ReactNode;
+    content: SlideContent;
+  }
+
+  const slides: Slide[] = [
     {
       id: "education",
       type: "education",
@@ -70,15 +131,15 @@ export default function Portfolio() {
       content: {
         greeting: "Hello, I'm",
         name: "Shijal Sharma Poudel",
-        title: "Data Engineer",
+        title: "Data Engineer at Fusemachines",
         location: "Kathmandu, Nepal",
         email: "shijalsharmapoudel@gmail.com",
         phone: "(+977)9860566",
-        image: "/responsive-portfolio-website-Ansel-main/assets/img/perfil.png",
+        image: "/assets/images/profile.png",
         about:
-          "Passionate Data Engineer with expertise in cloud migration, ETL development, and machine learning. I specialize in leveraging data for AI, optimization modeling, and human-centered system design. My experience spans across cloud technologies, data pipelines, and behavioral analytics with a focus on data-driven decision systems.",
+          "Accomplished Data Engineer with 2 years of experience in developing and optimizing data pipelines, ETL processes, and implementing cloud solutions. Proven track record in reducing cloud costs and improving data processing efficiency.",
         researchInterests:
-          "Leveraging Data for AI, optimization modeling, human-centered system design, behavioral analytics, Data Analysis, machine learning, data-driven decision systems.",
+          "Data Engineering, ETL Development, Cloud Architecture, Machine Learning, AI Systems, Business Intelligence, Data Analytics",
       },
     },
     {
@@ -125,11 +186,65 @@ export default function Portfolio() {
   ]
 
   const skills = {
-    programming: ["SQL (3+ years)", "Python (2+ years)"],
-    databases: ["PostgreSQL", "SQL Server", "MSSQL", "MySQL"],
-    cloud: ["AWS (S3, AWS Glue, Athena, MWAA)"],
-    tools: ["Apache Airflow", "Git", "Postman", "GitHub"],
-    frameworks: ["PySpark", "Pandas", "Matplotlib", "NumPy", "Scikit-learn", "OpenCV"],
+    "Development & Languages": {
+      icon: <Code className="w-6 h-6" />,
+      items: [
+        { name: "Python", years: "3+ years" },
+        { name: "SQL", years: "3+ years" },
+        { name: "Shell Scripting", years: "2+ years" },
+      ],
+      color: "from-purple-500 to-indigo-500"
+    },
+    "Data & Databases": {
+      icon: <Database className="w-6 h-6" />,
+      items: [
+        { name: "PostgreSQL" },
+        { name: "SQL Server" },
+        { name: "MongoDB" },
+        { name: "Redis" }
+      ],
+      color: "from-emerald-500 to-teal-500"
+    },
+    "Cloud & Infrastructure": {
+      icon: <Cloud className="w-6 h-6" />,
+      items: [
+        { name: "AWS S3" },
+        { name: "AWS Glue" },
+        { name: "Athena" },
+        { name: "MWAA" }
+      ],
+      color: "from-blue-500 to-cyan-500"
+    },
+    "Tools & Platforms": {
+      icon: <Settings className="w-6 h-6" />,
+      items: [
+        { name: "Git & GitHub" },
+        { name: "Docker" },
+        { name: "Apache Airflow" },
+        { name: "Postman" }
+      ],
+      color: "from-orange-500 to-amber-500"
+    },
+    "Data Science & ML": {
+      icon: <Brain className="w-6 h-6" />,
+      items: [
+        { name: "Scikit-learn" },
+        { name: "PySpark" },
+        { name: "Pandas" },
+        { name: "NumPy" }
+      ],
+      color: "from-rose-500 to-pink-500"
+    },
+    "Visualization": {
+      icon: <LineChart className="w-6 h-6" />,
+      items: [
+        { name: "Matplotlib" },
+        { name: "Seaborn" },
+        { name: "Plotly" },
+        { name: "Power BI" }
+      ],
+      color: "from-violet-500 to-purple-500"
+    }
   }
 
   const projects = [
@@ -464,43 +579,64 @@ export default function Portfolio() {
             <div className="md:hidden">
               <div className="px-2 pt-2 pb-3 space-y-1 bg-black/30 backdrop-blur-md rounded-lg mt-2">
                 <button
-                  onClick={() => scrollToSection("hero")}
+                  onClick={() => {
+                    scrollToSection("hero")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Home
                 </button>
                 <button
-                  onClick={() => scrollToSection("projects")}
+                  onClick={() => {
+                    scrollToSection("projects")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Projects
                 </button>
                 <button
-                  onClick={() => scrollToSection("experience-section")}
+                  onClick={() => {
+                    scrollToSection("experience-section")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Experience
                 </button>
                 <button
-                  onClick={() => scrollToSection("education-section")}
+                  onClick={() => {
+                    scrollToSection("education-section")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Education
                 </button>
                 <button
-                  onClick={() => scrollToSection("skills")}
+                  onClick={() => {
+                    scrollToSection("skills")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Skills
                 </button>
                 <button
-                  onClick={() => scrollToSection("awards")}
+                  onClick={() => {
+                    scrollToSection("awards")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Awards
                 </button>
                 <button
-                  onClick={() => scrollToSection("volunteer")}
+                  onClick={() => {
+                    scrollToSection("volunteer")
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="block px-3 py-2 text-white/70 hover:text-white transition-colors duration-200 w-full text-left"
                 >
                   Volunteer
@@ -518,8 +654,11 @@ export default function Portfolio() {
           <div className="min-h-screen relative">
             <div
               ref={containerRef}
-              className="min-h-screen flex items-center justify-center p-4 overflow-hidden relative z-10"
-              style={{ perspective: "1000px" }}
+              className="min-h-screen flex items-center justify-center p-4 overflow-visible relative z-10"
+              style={{ 
+                perspective: "1000px",
+                pointerEvents: "none" // This allows clicks to pass through to the cards
+              }}
             >
               {/* Navigation */}
               <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20 flex items-center gap-4">
@@ -585,12 +724,16 @@ export default function Portfolio() {
                     return (
                       <div
                         key={slide.id}
-                        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${cardDimensions} transition-all duration-600 ease-in-out`}
+                        onClick={() => !isActive && goToSlide(index)}
+                        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${cardDimensions} transition-all duration-600 ease-in-out ${
+                          !isActive ? 'cursor-pointer hover:scale-105' : ''
+                        }`}
                         style={{
                           transform,
                           zIndex,
                           opacity,
                           transformStyle: "preserve-3d",
+                          pointerEvents: "auto",
                         }}
                       >
                         <Card
@@ -640,7 +783,7 @@ export default function Portfolio() {
                                       <h4 className="text-sm font-semibold">Relevant Coursework</h4>
                                     </div>
                                     <div className="grid grid-cols-2 gap-1 text-xs text-white/70">
-                                      {slide.content.coursework.map((course, idx) => (
+                                      {slide.content.coursework?.map((course, idx) => (
                                         <div key={idx} className="flex items-center gap-1">
                                           <div className="w-1 h-1 bg-white/50 rounded-full"></div>
                                           <span>{course}</span>
@@ -706,47 +849,65 @@ export default function Portfolio() {
                               </div>
 
                               {showAboutMe && (
-                                <div className="w-full max-w-md mx-auto mb-6 p-4 bg-white/5 rounded-lg border border-white/10 animate-in slide-in-from-top duration-300">
-                                  <div className="flex flex-col items-center gap-4">
-                                    <div className="w-24 h-24 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 p-1">
-                                      <div className="w-full h-full rounded-full bg-white/90 flex items-center justify-center overflow-hidden">
-                                        <img
-                                          src={
-                                            slide.content.image ||
-                                            "/placeholder.svg?height=96&width=96&query=professional headshot" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg" ||
-                                            "/placeholder.svg"
-                                          }
-                                          alt="About Me"
-                                          className="w-full h-full object-cover"
-                                        />
+                                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+                                  <div className="about-section">
+                                    <div className="about-header">
+                                      <img
+                                        src={slide.content.image}
+                                        alt="Profile"
+                                        className="profile-image"
+                                      />
+                                      <div className="header-content">
+                                        <h1 className="name-title">{slide.content.name}</h1>
+                                        <p className="text-xl text-white/90 mb-2">{slide.content.title}</p>
+                                        <div className="location">
+                                          <MapPin size={16} />
+                                          {slide.content.location}
+                                        </div>
+                                        <div className="about-buttons">
+                                          <button className="btn btn-primary">
+                                            <Download size={16} />
+                                            Download CV
+                                          </button>
+                                          <button 
+                                            className="btn btn-secondary"
+                                            onClick={() => setShowAboutMe(false)}
+                                          >
+                                            <X size={16} />
+                                            Close
+                                          </button>
+                                        </div>
                                       </div>
                                     </div>
 
-                                    <div className="text-center">
-                                      <h3 className="text-lg font-semibold mb-3 text-white">About Me</h3>
-                                      <p className="text-white/80 text-sm leading-relaxed mb-4">
-                                        {slide.content.about}
-                                      </p>
+                                    <section>
+                                      <h2 className="section-title">About Me</h2>
+                                      <p className="about-text">{slide.content.about}</p>
+                                    </section>
 
-                                      <div className="text-left">
-                                        <h4 className="text-sm font-semibold text-white/90 mb-2">Research Interests</h4>
-                                        <p className="text-xs text-white/70 leading-relaxed">
-                                          {slide.content.researchInterests}
-                                        </p>
-                                      </div>
+                                    <section>
+                                      <h2 className="section-title">Research Interests</h2>
+                                      <ul className="interests-list">
+                                        {slide.content.researchInterests?.split(',').map((interest, index) => (
+                                          <li key={index}>{interest.trim()}</li>
+                                        ))}
+                                      </ul>
+                                    </section>
 
-                                      <div className="mt-3 pt-3 border-t border-white/10 text-xs text-white/60">
-                                        <p>{slide.content.email}</p>
-                                        <p>{slide.content.phone}</p>
-                                      </div>
+                                    <div className="contact-info">
+                                      <a href={`mailto:${slide.content.email}`} className="contact-item">
+                                        <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                        </svg>
+                                        {slide.content.email}
+                                      </a>
+                                      <span className="contact-item">
+                                        <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                                        </svg>
+                                        {slide.content.phone}
+                                      </span>
                                     </div>
                                   </div>
                                 </div>
@@ -855,7 +1016,7 @@ export default function Portfolio() {
                                   </div>
 
                                   <div className="space-y-6">
-                                    {slide.content.positions.map((position, idx) => (
+                                    {slide.content.positions?.map((position, idx) => (
                                       <div
                                         key={idx}
                                         className="space-y-3 pb-4 border-b border-white/10 last:border-b-0"
@@ -891,15 +1052,15 @@ export default function Portfolio() {
                                     <div className="grid grid-cols-1 gap-2 text-xs">
                                       <div>
                                         <span className="text-white/90 font-medium">Programming: </span>
-                                        <span className="text-white/70">{skills.programming.join(", ")}</span>
+                                        <span className="text-white/70">{skills["Development & Languages"].items.map(item => item.name).join(", ")}</span>
                                       </div>
                                       <div>
                                         <span className="text-white/90 font-medium">Cloud: </span>
-                                        <span className="text-white/70">{skills.cloud.join(", ")}</span>
+                                        <span className="text-white/70">{skills["Cloud & Infrastructure"].items.map(item => item.name).join(", ")}</span>
                                       </div>
                                       <div>
                                         <span className="text-white/90 font-medium">Tools: </span>
-                                        <span className="text-white/70">{skills.tools.slice(0, 3).join(", ")}</span>
+                                        <span className="text-white/70">{skills["Tools & Platforms"].items.slice(0, 3).map(item => item.name).join(", ")}</span>
                                       </div>
                                     </div>
                                   </div>
@@ -933,158 +1094,120 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Second Page - Projects and Skills */}
+      {/* Second Page - Experience and Projects */}
       <div className="min-h-screen bg-gradient-to-br from-black via-purple-900 to-pink-900">
-        <div className="min-h-screen p-8 space-y-16">
-          {/* My Projects Section */}
-          <section id="projects" className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-white mb-4">My Projects</h2>
-              <p className="text-white/70 text-lg">Showcasing my technical expertise through innovative solutions</p>
+        <div className="min-h-screen p-8 space-y-12">
+          {/* Experience Section */}
+          <section id="experience-section" className="max-w-6xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-white mb-2">My Experience</h2>
+              <p className="text-white/70">Professional journey and key achievements</p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {projects.map((project, idx) => (
+            <div className="grid grid-cols-1 gap-4">
+              {slides[2].content.positions?.map((position, idx) => (
                 <Card
                   key={idx}
-                  className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-6 hover:bg-black/30 transition-all duration-300"
+                  className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-4 hover:bg-black/30 transition-all duration-300"
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <Code className="w-5 h-5 text-purple-400" />
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs ${
-                          project.status === "In Progress"
-                            ? "bg-yellow-500/20 text-yellow-300"
-                            : "bg-green-500/20 text-green-300"
-                        }`}
-                      >
-                        {project.status}
-                      </span>
+                  <div className="flex items-start gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <Briefcase className="w-5 h-5 text-white" />
+                      </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Button variant="ghost" size="sm" className="text-white/70 hover:text-white">
-                        <Github className="w-4 h-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" className="text-white/70 hover:text-white">
-                        <ExternalLink className="w-4 h-4" />
-                      </Button>
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 className="text-lg font-bold">{position.title}</h3>
+                        <span className="px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded-full text-xs">
+                          {position.company}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 text-sm text-white/60 mb-3">
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5" /> {position.location}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5" /> {position.duration}
+                        </span>
+                      </div>
+                      <ul className="space-y-2">
+                        {position.achievements.map((achievement, achIdx) => (
+                          <li key={achIdx} className="text-sm text-white/80 flex gap-2 items-start">
+                            <TrendingUp className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
+                            <span>{achievement}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                  <p className="text-white/60 text-sm mb-3">{project.year}</p>
-                  <p className="text-white/80 text-sm leading-relaxed mb-4">{project.description}</p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIdx) => (
-                      <span key={techIdx} className="px-2 py-1 bg-white/10 rounded text-xs text-white/80">
-                        {tech}
-                      </span>
-                    ))}
                   </div>
                 </Card>
               ))}
             </div>
           </section>
 
-          <section className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-white mb-4">Photo Gallery</h2>
-              <p className="text-white/70 text-lg">Moments from hackathons, projects, and volunteer work</p>
+          {/* My Projects Section */}
+          <section id="projects" className="max-w-6xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-white mb-2">My Projects</h2>
+              <p className="text-white/70">Showcasing my technical expertise through innovative solutions</p>
             </div>
 
-            <Card className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-8">
-              <div className="relative">
-                {/* Main Photo Display */}
-                <div className="relative h-96 rounded-lg overflow-hidden mb-6">
-                  <img
-                    src={photoGallery[currentPhoto].image || "/placeholder.svg"}
-                    alt={photoGallery[currentPhoto].title}
-                    className="w-full h-full object-cover transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                  {/* Photo Navigation */}
-                  <div className="absolute top-4 right-4 flex gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsPhotoPlaying(!isPhotoPlaying)}
-                      className="bg-black/30 backdrop-blur-sm text-white hover:bg-black/50"
-                    >
-                      {isPhotoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                    </Button>
-                  </div>
-
-                  <div className="absolute top-1/2 left-4 transform -translate-y-1/2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={prevPhoto}
-                      className="bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 rounded-full"
-                    >
-                      <ChevronLeft className="w-5 h-5" />
-                    </Button>
-                  </div>
-
-                  <div className="absolute top-1/2 right-4 transform -translate-y-1/2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={nextPhoto}
-                      className="bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 rounded-full"
-                    >
-                      <ChevronRight className="w-5 h-5" />
-                    </Button>
-                  </div>
-
-                  {/* Photo Info Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Camera className="w-4 h-4 text-purple-400" />
-                      <span className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">
-                        {photoGallery[currentPhoto].category}
-                      </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {projects.map((project, idx) => (
+                <Card
+                  key={idx}
+                  className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-4 hover:bg-black/30 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0">
+                      <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <Code className="w-5 h-5 text-white" />
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold mb-1">{photoGallery[currentPhoto].title}</h3>
-                    <p className="text-white/80 text-sm">{photoGallery[currentPhoto].description}</p>
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 className="text-lg font-bold">{project.title}</h3>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-xs ${
+                            project.status === "In Progress"
+                              ? "bg-yellow-500/20 text-yellow-300"
+                              : "bg-green-500/20 text-green-300"
+                          }`}
+                        >
+                          {project.status}
+                        </span>
+                      </div>
+                      <p className="text-white/60 text-xs mb-2 flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" /> {project.year}
+                      </p>
+                      <p className="text-white/80 text-sm leading-relaxed mb-3">{project.description}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.technologies.slice(0, 3).map((tech, techIdx) => (
+                            <span key={techIdx} className="px-2 py-0.5 bg-white/10 rounded-full text-xs text-white/80">
+                              {tech}
+                            </span>
+                          ))}
+                          {project.technologies.length > 3 && (
+                            <span className="px-2 py-0.5 bg-white/10 rounded-full text-xs text-white/80">
+                              +{project.technologies.length - 3}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex gap-1">
+                          <Button variant="ghost" size="sm" className="text-white/70 hover:text-white h-7 w-7 p-0">
+                            <Github className="w-4 h-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" className="text-white/70 hover:text-white h-7 w-7 p-0">
+                            <ExternalLink className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-
-                {/* Photo Thumbnails */}
-                <div className="flex gap-2 overflow-x-auto pb-2">
-                  {photoGallery.map((photo, idx) => (
-                    <button
-                      key={photo.id}
-                      onClick={() => goToPhoto(idx)}
-                      className={`flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden border-2 transition-all duration-300 ${
-                        idx === currentPhoto ? "border-purple-400 scale-105" : "border-white/20 hover:border-white/40"
-                      }`}
-                    >
-                      <img
-                        src={photo.image || "/placeholder.svg"}
-                        alt={photo.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-
-                {/* Photo Dots Indicator */}
-                <div className="flex justify-center gap-2 mt-4">
-                  {photoGallery.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => goToPhoto(idx)}
-                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                        idx === currentPhoto ? "bg-purple-400" : "bg-white/30 hover:bg-white/50"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </Card>
+                </Card>
+              ))}
+            </div>
           </section>
 
           <section id="experience-section" className="max-w-6xl mx-auto">
@@ -1325,11 +1448,11 @@ export default function Portfolio() {
                   </div>
 
                   <div className="mt-8">
-                    <h4 className="text-lg font-semibold text-green-300 mb-4">Research Interests</h4>
-                    <p className="text-white/80 leading-relaxed">
+                    {/* <h4 className="text-lg font-semibold text-green-300 mb-4">Research Interests</h4> */}
+                    {/* <p className="text-white/80 leading-relaxed">
                       Leveraging Data for AI, optimization modeling, human-centered system design, behavioral analytics,
                       Data Analysis, machine learning, data-driven decision systems.
-                    </p>
+                    </p> */}
                   </div>
                 </div>
               </div>
@@ -1337,35 +1460,76 @@ export default function Portfolio() {
           </section>
 
           {/* Skills Section */}
-          <section id="skills" className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-white mb-4">Skills</h2>
-              <p className="text-white/70 text-lg">Technical expertise across multiple domains</p>
-            </div>
+          <section id="skills" className="py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl font-bold text-white mb-4">Technical Expertise</h2>
+                <p className="text-lg text-white/70">Comprehensive skill set in data engineering and machine learning</p>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Object.entries(detailedSkills).map(([category, skillList], idx) => (
-                <Card key={idx} className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Code className="w-5 h-5 text-purple-400" />
-                    <h3 className="text-lg font-bold">{category}</h3>
-                  </div>
-
-                  <div className="space-y-2">
-                    {skillList.map((skill, skillIdx) => (
-                      <div key={skillIdx} className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
-                        <span className="text-white/80 text-sm">{skill}</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {Object.entries(skills).map(([category, { icon, items, color }]) => (
+                  <div
+                    key={category}
+                    className="relative group"
+                  >
+                    <div 
+                      className="absolute inset-0.5 bg-gradient-to-r opacity-75 blur-sm group-hover:opacity-100 transition-opacity rounded-2xl"
+                      style={{ backgroundImage: `linear-gradient(to right, var(--tw-gradient-stops))` }}
+                    ></div>
+                    <div className="relative bg-black/40 backdrop-blur-md rounded-2xl p-6 h-full border border-white/10 hover:border-white/20 transition-colors">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className={`p-2.5 rounded-xl bg-gradient-to-r ${color}`}>
+                          {icon}
+                        </div>
+                        <h3 className="text-xl font-bold text-white">{category}</h3>
                       </div>
-                    ))}
+                      
+                      <div className="grid gap-3">
+                        {items.map((item, idx) => (
+                          <div 
+                            key={idx} 
+                            className="flex items-center justify-between p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                          >
+                            <div className="flex items-center gap-2">
+                              <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${color}`} />
+                              <span className="text-white/90">{item.name}</span>
+                            </div>
+                            {'years' in item && item.years && (
+                              <span className="text-sm text-white/60">{item.years}</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                </Card>
-              ))}
+                ))}
+              </div>
             </div>
-          </section>
+            </section>
+          </div>
+  
+
+              {/* Frameworks & Libraries */}
+              {/* <div className="bg-[rgba(23,23,23,0.8)] backdrop-blur-sm rounded-xl p-4 border border-purple-500/10">
+                <div className="flex items-center gap-2 mb-4">
+                  <Library className="w-5 h-5 text-purple-400" />
+                  <h3 className="text-white font-semibold">Frameworks & Libraries</h3>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {detailedSkills["Frameworks & Libraries"].map((skill, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                      <span className="text-white/90 text-sm">{skill}</span>
+                    </div>
+                  ))}
+                </div>
+              </div> */}
+            </div>
+          
 
           {/* Awards and Certifications Section */}
-          <section id="awards" className="max-w-6xl mx-auto">
+          <section id="awards" className="max-w-6xl mx-auto py-20">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-white mb-4">Awards & Certifications</h2>
               <p className="text-white/70 text-lg">Recognition for excellence and achievement</p>
@@ -1403,41 +1567,146 @@ export default function Portfolio() {
           </section>
 
           {/* Volunteer Work Section */}
-          <section id="volunteer" className="max-w-6xl mx-auto pb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-white mb-4">Volunteer Work</h2>
-              <p className="text-white/70 text-lg">Giving back to the community through knowledge sharing</p>
+          <section id="volunteer" className="max-w-6xl mx-auto py-20">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-white mb-2">Volunteer Work</h2>
+              <p className="text-white/70">Giving back to the community through knowledge sharing</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {volunteerWork.map((work, idx) => (
                 <Card
                   key={idx}
-                  className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-6 hover:bg-black/30 transition-all duration-300"
+                  className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-4 hover:bg-black/30 transition-all duration-300"
                 >
-                  <div className="flex items-center gap-2 mb-4">
-                    <Heart className="w-5 h-5 text-red-400" />
-                    <span className="px-2 py-1 bg-red-500/20 text-red-300 rounded-full text-xs">Volunteer</span>
-                  </div>
-
-                  <h3 className="text-lg font-bold mb-2">{work.title}</h3>
-                  <p className="text-white/70 text-sm mb-1">{work.organization}</p>
-                  <p className="text-white/60 text-xs mb-3 flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    {work.duration}
-                  </p>
-                  <p className="text-white/80 text-sm leading-relaxed mb-3">{work.description}</p>
-
-                  <div className="flex items-center gap-2 pt-3 border-t border-white/10">
-                    <Users className="w-4 h-4 text-purple-400" />
-                    <span className="text-purple-300 text-sm font-medium">{work.impact}</span>
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0">
+                      <div className="w-9 h-9 bg-gradient-to-r from-red-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <Heart className="w-4 h-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 className="text-base font-bold">{work.title}</h3>
+                        <span className="px-2 py-0.5 bg-red-500/20 text-red-300 rounded-full text-xs">
+                          {work.organization}
+                        </span>
+                      </div>
+                      <p className="text-white/60 text-xs mb-2 flex items-center gap-1">
+                        <Calendar className="w-3 h-3" /> {work.duration}
+                      </p>
+                      <p className="text-white/80 text-sm leading-relaxed mb-2">{work.description}</p>
+                      <div className="flex items-center gap-1.5 text-xs text-purple-300">
+                        <Users className="w-3.5 h-3.5 text-purple-400" />
+                        <span>{work.impact}</span>
+                      </div>
+                    </div>
                   </div>
                 </Card>
               ))}
             </div>
           </section>
+
+          {/* Photo Gallery Section */}
+          <section id="gallery" className="max-w-6xl mx-auto pb-16">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-white mb-4">Photo Gallery</h2>
+              <p className="text-white/70 text-lg">Moments from hackathons, projects, and volunteer work</p>
+            </div>
+
+            <Card className="bg-black/20 backdrop-blur-sm border-white/10 text-white p-8">
+              <div className="relative">
+                {/* Main Photo Display */}
+                <div className="relative h-96 rounded-lg overflow-hidden mb-6">
+                  <img
+                    src={photoGallery[currentPhoto].image || "/placeholder.svg"}
+                    alt={photoGallery[currentPhoto].title}
+                    className="w-full h-full object-cover transition-all duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+                  {/* Photo Navigation */}
+                  <div className="absolute top-4 right-4 flex gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setIsPhotoPlaying(!isPhotoPlaying)}
+                      className="bg-black/30 backdrop-blur-sm text-white hover:bg-black/50"
+                    >
+                      {isPhotoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                    </Button>
+                  </div>
+
+                  <div className="absolute top-1/2 left-4 transform -translate-y-1/2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={prevPhoto}
+                      className="bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 rounded-full"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </Button>
+                  </div>
+
+                  <div className="absolute top-1/2 right-4 transform -translate-y-1/2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={nextPhoto}
+                      className="bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 rounded-full"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </Button>
+                  </div>
+
+                  {/* Photo Info Overlay */}
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Camera className="w-4 h-4 text-purple-400" />
+                      <span className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">
+                        {photoGallery[currentPhoto].category}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-1">{photoGallery[currentPhoto].title}</h3>
+                    <p className="text-white/80 text-sm">{photoGallery[currentPhoto].description}</p>
+                  </div>
+                </div>
+
+                {/* Photo Thumbnails */}
+                <div className="flex gap-2 overflow-x-auto pb-2">
+                  {photoGallery.map((photo, idx) => (
+                    <button
+                      key={photo.id}
+                      onClick={() => goToPhoto(idx)}
+                      className={`flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden border-2 transition-all duration-300 ${
+                        idx === currentPhoto ? "border-purple-400 scale-105" : "border-white/20 hover:border-white/40"
+                      }`}
+                    >
+                      <img
+                        src={photo.image || "/placeholder.svg"}
+                        alt={photo.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Photo Dots Indicator */}
+                <div className="flex justify-center gap-2 mt-4">
+                  {photoGallery.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => goToPhoto(idx)}
+                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        idx === currentPhoto ? "bg-purple-400" : "bg-white/30 hover:bg-white/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </Card>
+          </section>
         </div>
-      </div>
-    </div>
+      
   )
 }
